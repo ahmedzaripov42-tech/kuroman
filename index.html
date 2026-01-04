@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KUROMAN - Manhwa Platformasi</title>
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/detail.css">
+</head>
+<body>
+
+<canvas id="snow-canvas"></canvas>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <div class="header-left">
+        <div class="logo">KUROMAN</div>
+        <div class="header-search">
+          <span class="header-search-icon">🔍</span>
+          <input type="text" id="headerSearch" placeholder="Manhwa qidirish..." aria-label="Manhwa qidirish">
+          <!-- Desktop search dropdown -->
+          <div class="header-search-results" id="headerSearchResults" aria-live="polite" role="status" hidden></div>
+        </div> 
+      </div>
+      
+      <div class="header-right">
+        <button class="header-btn">🔔</button>
+        <button class="header-btn">✉</button>
+        <!-- Mobile search button (visible on small screens) -->
+        <button class="header-btn mobile-search-btn" id="mobileSearchBtn" aria-label="Search">🔍</button>
+        <div class="header-profile">👤</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= MAIN CONTENT ================= -->
+<main class="main-content">
+  
+  <!-- ===== GENRE CHIPS ===== -->
+  <div class="genre-chips">
+    <button class="genre-chip active" data-genre="Hammasi">✨ Hammasi</button>
+    <button class="genre-chip" data-genre="Fantasy">🧙 Fantasy</button>
+    <button class="genre-chip" data-genre="Action">⚔ Action</button>
+    <button class="genre-chip" data-genre="Romance">💖 Romance</button>
+    <button class="genre-chip" data-genre="Drama">🎭 Drama</button>
+    <button class="genre-chip" data-genre="System">⚙ System</button>
+    <button class="genre-chip" data-genre="Isekai">🌐 Isekai</button>
+    <!-- Smart 'Yangi' filter (not a genre) -->
+    <button class="genre-chip" data-genre="Yangi" id="yangiChip">🆕 Yangi</button>
+  </div>
+  
+  <!-- ===== TOP-3 SLIDER ===== -->
+  <section class="section top3-slider">
+    <div class="top3-container">
+      <button class="top3-nav top3-prev" id="top3Prev">‹</button>
+      <div class="top3-track" id="top3Track"></div>
+      <button class="top3-nav top3-next" id="top3Next">›</button>
+    </div>
+    <div class="top3-dots" id="top3Dots"></div>
+  </section>
+  
+  <!-- ===== TOP-10 WEEKLY ===== -->
+  <section class="section top10-section">
+    <h2 class="section-title">🔥 Haftalik TOP 10</h2>
+    <div class="top10-wrapper">
+      <button class="top10-nav top10-nav-prev" id="top10Prev">‹</button>
+      <div class="top10-track" id="top10Track"></div>
+      <button class="top10-nav top10-nav-next" id="top10Next">›</button>
+    </div>
+  </section>
+
+  <!-- ===== NEW RELEASES (YANGI QO'YILGANLAR) ===== -->
+  <section class="section newreleases-section">
+    <h2 class="section-title">🆕 Yangi qo‘yilganlar</h2>
+    <div class="top10-wrapper newreleases-wrapper">
+      <button class="top10-nav top10-nav-prev" id="newRelPrev">‹</button>
+      <div class="top10-track" id="newReleasesTrack"></div>
+      <button class="top10-nav top10-nav-next" id="newRelNext">›</button>
+    </div>
+  </section>
+  
+  <!-- ===== MANHWA GRID ===== -->
+  <section class="section">
+    <h2 class="section-title">Barcha Manhwalar</h2>
+    <div class="manhwa-grid" id="manhwaGrid"></div>
+  </section>
+  
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container">
+    <p>&copy; 2024 KUROMAN. Barcha huquqlar himoyalangan.</p>
+  </div>
+</footer>
+
+<!-- ================= READER OVERLAY ================= -->
+<div class="reader-overlay" id="readerOverlay">
+  <!-- Reader Header -->
+  <div class="reader-header">
+    <button class="reader-back-btn" id="readerBackBtn">←</button>
+    <div class="reader-title-info">
+      <div class="reader-manhwa-title" id="readerManhwaTitle">Manhwa nomi</div>
+      <div class="reader-chapter-title" id="readerChapterTitle">1-bob</div>
+    </div>
+    <div class="reader-header-actions">
+      <button class="reader-action-btn">⚙</button>
+      <button class="reader-action-btn">📱</button>
+    </div>
+  </div>
+  
+  <!-- Reader Content -->
+  <div class="reader-content" id="readerContent">
+    <div class="reader-loading">Yuklanmoqda...</div>
+  </div>
+  
+  <!-- Reader Footer -->
+  <div class="reader-footer">
+    <div class="reader-progress">
+      <div class="reader-progress-bar" id="readerProgressBar"></div>
+    </div>
+    <div class="reader-nav-buttons">
+      <button class="reader-nav-btn" id="readerPrevBtn" disabled>⟨ Oldingi bob</button>
+      <button class="reader-nav-btn reader-nav-btn primary" id="readerNextBtn">Keyingi bob ⟩</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SEARCH MODAL (MOBILE) ================= -->
+<div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="search-modal-content" role="document">
+    <button class="search-close-btn" id="searchCloseBtn" aria-label="Close search">✕</button>
+    <div class="search-input-wrap">
+      <input type="text" id="mobileSearchInput" placeholder="Manhwa qidirish..." aria-label="Manhwa qidirish" autofocus>
+    </div>
+    <div class="search-results" id="searchResults" aria-live="polite" role="list"></div>
+  </div>
+</div> 
+
+<!-- ================= MANHWA DETAIL MODAL ================= -->
+<div class="detail-modal" id="detailModal">
+  <div class="detail-bg" id="detailBg"></div>
+  <div class="detail-content">
+    <button class="detail-close-btn" id="detailCloseBtn">✕</button>
+    <div class="detail-left">
+      <img class="detail-cover" id="detailCover" src="" alt="">
+    </div>
+    <div class="detail-right">
+      <h1 class="detail-title" id="detailTitle">Manhwa nomi</h1>
+      <div class="detail-meta">
+        <span>⭐ <span id="detailRating">0</span></span>
+        <span>👁 <span id="detailViews">0</span></span>
+      </div>
+      <p class="detail-desc" id="detailDesc">Tavsif</p>
+      <div class="detail-genres" id="detailGenres"></div>
+      <div class="detail-actions">
+        <button class="btn btn-primary" id="detailReadBtn">📖 O'qishni boshlash</button>
+        <button class="btn btn-secondary" id="detailChaptersBtn">📚 Boblarni tanlash</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CHAPTER SHEET ================= -->
+<div class="chapter-sheet hidden" id="chapterSheet">
+  <div class="chapter-sheet-overlay"></div>
+  <div class="chapter-sheet-content">
+    <div class="chapter-sheet-header">
+      <h3>Boblar</h3>
+      <button class="chapter-sheet-close" id="chapterSheetCloseBtn">✕</button>
+    </div>
+    <div class="chapter-sheet-list" id="chapterSheetList"></div>
+  </div>
+</div>
+
+<!-- ================= PROFILE MODAL ================= -->
+<div class="profile-modal" id="profileModal">
+  <div class="profile-modal-content">
+    <div class="profile-header">
+      <h2 style="font-size: 24px; font-weight: 700; margin: 0;">Profil</h2>
+      <button class="profile-close-btn" id="profileCloseBtn">✕</button>
+    </div>
+    
+    <div class="profile-body">
+      <!-- Avatar Section -->
+      <div class="profile-avatar-section">
+        <div class="profile-avatar" id="profileAvatar">U</div>
+        <div class="profile-username" id="profileUsername">User</div>
+        <div class="profile-email" id="profileEmail">user@example.com</div>
+      </div>
+      
+      <!-- O'qilayotgan Manhwalar -->
+      <div class="profile-section">
+        <div class="profile-section-title">📖 O'qilayotgan Manhwalar</div>
+        <div class="profile-reading-list" id="profileReadingList">
+          <!-- JavaScript bilan to'ldiriladi -->
+        </div>
+      </div>
+      
+      <!-- Actions -->
+      <div class="profile-actions">
+        <button class="profile-btn profile-btn-edit">✏️ Tahrirlash</button>
+        <button class="profile-btn profile-btn-logout" id="profileLogoutBtn">🚪 Chiqish</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="js/state.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/manhwa.js"></script>
+<script src="js/detail.js"></script>
+<script src="js/chapters.js"></script>
+<script src="js/reader.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/qa.js"></script>
+
+</body>
+</html>

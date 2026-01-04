@@ -1,0 +1,17 @@
+﻿[
+  {
+    "slug": "zolim-chaqaloq",
+    "chapters": [
+      {
+        "id": 1,
+        "title": "1-bob",
+        "pages": 2
+      },
+      {
+        "id": 2,
+        "title": "2-bob",
+        "pages": 2
+      }
+    ]
+  }
+]
